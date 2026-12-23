@@ -1,71 +1,71 @@
 "use client";
-import { db } from "@/utils/db";
-import { MockInterview } from "@/utils/schema";
-import { eq } from "drizzle-orm";
+import { getInterview } from "@/app/actions";
 import React, { useState } from "react";
 import { useEffect } from "react";
 import QuestionSection from "./_components/QuestionSection";
 import RecordAnswerSection from "./_components/RecordAnswerSection";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 
-const StartInterview = ({ params }) => {
+const StartInterview = () => {
+  const { interviewId } = useParams();
+  const router = useRouter();
+  // undefined while loading, null when it can't be opened
   const [interviewData, setInterviewData] = useState();
-  const [mockInterviewQuestion, setMockInterviewQuestion] = useState();
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0);
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
-    GetInterviewDetails();
-  }, []);
+    getInterview(interviewId).then(setInterviewData, () => setInterviewData(null));
+  }, [interviewId]);
 
-  const GetInterviewDetails = async () => {
-    const result = await db
-      .select()
-      .from(MockInterview)
-      .where(eq(MockInterview.mockId, params.interviewId));
+  if (interviewData === null)
+    return <h2 className="my-10">This interview could not be opened.</h2>;
+  if (!interviewData) return <h2 className="my-10">Loading...</h2>;
 
-    const jsonMockResp = JSON.parse(result[0].jsonMockResp);
-    console.log(jsonMockResp);
-    setMockInterviewQuestion(jsonMockResp);
-    setInterviewData(result[0]);
-  };
-
+  const lastQuestionIndex = interviewData.questions.length - 1;
   return (
     <div>
       <div className="grid grid-cols-1 md:grid-cols-2 my-10">
-        {/* Questin Section */}
+        {/* Question Section */}
         <QuestionSection
-          mockInterviewQuestion={mockInterviewQuestion}
+          mockInterviewQuestion={interviewData.questions}
           activeQuestionIndex={activeQuestionIndex}
         />
 
         {/* Video/audio Recording */}
         <RecordAnswerSection
-          mockInterviewQuestion={mockInterviewQuestion}
+          mockId={interviewData.mockId}
           activeQuestionIndex={activeQuestionIndex}
-          interviewData={interviewData}
+          busy={busy}
+          setBusy={setBusy}
         />
       </div>
       <div className="flex gap-3 my-5 md:my-0 md:justify-end md:gap-6">
         {activeQuestionIndex > 0 && (
           <Button
+            disabled={busy}
             onClick={() => setActiveQuestionIndex(activeQuestionIndex - 1)}
           >
             Previous Question
           </Button>
         )}
-        {activeQuestionIndex != mockInterviewQuestion?.length - 1 && (
+        {activeQuestionIndex < lastQuestionIndex && (
           <Button
+            disabled={busy}
             onClick={() => setActiveQuestionIndex(activeQuestionIndex + 1)}
           >
             Next Question
           </Button>
         )}
-        {activeQuestionIndex == mockInterviewQuestion?.length - 1 && (
-          <Link
-            href={"/dashboard/interview/" + interviewData?.mockId + "/feedback"}
+        {activeQuestionIndex == lastQuestionIndex && (
+          <Button
+            disabled={busy}
+            onClick={() =>
+              router.push("/dashboard/interview/" + interviewId + "/feedback")
+            }
           >
-            <Button>End Interview</Button>
-          </Link>
+            End Interview
+          </Button>
         )}
       </div>
     </div>

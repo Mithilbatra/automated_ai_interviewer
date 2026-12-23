@@ -1,32 +1,25 @@
 "use client";
-import { db } from "@/utils/db";
-import { MockInterview } from "@/utils/schema";
-import { eq } from "drizzle-orm";
+import { getInterview } from "@/app/actions";
 import { Lightbulb, WebcamIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Webcam from "react-webcam";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useContext } from 'react';
 import { WebCamContext } from "../../layout";
 
-const Interview = ({ params }) => {
+const Interview = () => {
+  const { interviewId } = useParams();
   const { webCamEnabled, setWebCamEnabled } = useContext(WebCamContext);
+  // undefined while loading, null when it can't be opened
   const [interviewData, setInterviewData] = useState();
-  // const [webCamEnabled, setWebCamEnebled] = useState(false);
   useEffect(() => {
-    console.log(params.interviewId);
-    GetInterviewDetails();
-  }, []);
-  
-  const GetInterviewDetails = async () => {
-    const result = await db
-      .select()
-      .from(MockInterview)
-      .where(eq(MockInterview.mockId, params.interviewId));
-      
-    setInterviewData(result[0]);
-  };
+    getInterview(interviewId).then(setInterviewData, () => setInterviewData(null));
+  }, [interviewId]);
+
+  if (interviewData === null)
+    return <h2 className="my-10">This interview could not be opened.</h2>;
   return (
     <div className="my-10">
       <h2 className="font-bold text-2xl text-center">Let's Get Started</h2>
@@ -83,7 +76,7 @@ const Interview = ({ params }) => {
         </div>
       </div>
       <div className="flex justify-center my-4 md:my-0 md:justify-end md:items-end">
-        <Link href={"/dashboard/interview/" + params.interviewId + "/start"}>
+        <Link href={"/dashboard/interview/" + interviewId + "/start"}>
           <Button>Start Interview</Button>
         </Link>
       </div>

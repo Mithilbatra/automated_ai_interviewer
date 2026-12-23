@@ -1,24 +1,12 @@
-
-const {
+import {
   GoogleGenerativeAI,
-  HarmCategory,
   HarmBlockThreshold,
-} = require("@google/generative-ai");
+  HarmCategory,
+} from "@google/generative-ai";
 
-const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
-const genAI = new GoogleGenerativeAI(apiKey);
-
-const model = genAI.getGenerativeModel({
-  model: "gemini-2.5-flash",
-});
-
-const generationConfig = {
-  temperature: 1,
-  topP: 0.95,
-  topK: 64,
-  maxOutputTokens: 8192,
-  responseMimeType: "text/plain",
-};
+const model = new GoogleGenerativeAI(
+  process.env.GEMINI_API_KEY
+).getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
 const safetySettings = [
   {
@@ -31,7 +19,23 @@ const safetySettings = [
   },
 ];
 
-export const chatSession = model.startChat({
-  generationConfig,
-  safetySettings
-});
+// One call per prompt, no shared chat: earlier answers must not influence the next one.
+export const generateJson = async (prompt) => {
+  const result = await model.generateContent({
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: "application/json" },
+    safetySettings,
+  });
+  return result.response.text();
+};
+
+export const transcribe = async (audio) => {
+  // Browsers report "audio/webm;codecs=opus", and Safari "audio/mp4", which Gemini calls m4a.
+  const mimeType = audio.type.split(";")[0].replace("audio/mp4", "audio/m4a");
+  const data = Buffer.from(await audio.arrayBuffer()).toString("base64");
+  const result = await model.generateContent([
+    "Transcribe the following audio. Reply with only the words spoken:",
+    { inlineData: { data, mimeType } },
+  ]);
+  return result.response.text().trim();
+};

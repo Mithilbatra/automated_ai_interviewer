@@ -1,8 +1,6 @@
 "use client";
-import { db } from "@/utils/db";
-import { Newsletter } from "@/utils/schema";
+import { sendContactMessage } from "@/app/actions";
 import { LoaderCircle } from "lucide-react";
-import moment from "moment";
 import React, { useState } from "react";
 import { toast } from "sonner";
 
@@ -18,26 +16,14 @@ const Contect = () => {
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    console.log(name, email, message);
-
     if (name && email && message) {
       setLoading(true);
       try {
-        const resp = await db.insert(Newsletter).values({
-          newName: name,
-          newEmail: email,
-          newMessage: message,
-          createdAt: moment().format("YYYY-MM-DD"),
-        });
-
-        if (resp) {
-          toast("User Response recorded successfully");
-          setName("");
-          setEmail("");
-          setMessage("");
-        } else {
-          toast("Error recording response");
-        }
+        await sendContactMessage({ name, email, message });
+        toast("User Response recorded successfully");
+        setName("");
+        setEmail("");
+        setMessage("");
       } catch (error) {
         console.error(error);
         toast("Error recording response");
@@ -62,24 +48,25 @@ const Contect = () => {
             placeholder="Your Name"
             value={name}
             onChange={handleInputChange(setName)}
-            className="w-full px-4 py-3 mb-4 text-lg border border-gray-300 rounded-lg"
+            className="w-full px-4 py-3 mb-4 text-lg bg-white text-gray-900 border border-gray-300 rounded-lg"
           />
           <input
             type="email"
             placeholder="Your Email"
             value={email}
             onChange={handleInputChange(setEmail)}
-            className="w-full px-4 py-3 mb-4 text-lg border border-gray-300 rounded-lg"
+            className="w-full px-4 py-3 mb-4 text-lg bg-white text-gray-900 border border-gray-300 rounded-lg"
           />
           <textarea
             placeholder="Your Message"
             value={message}
             onChange={handleInputChange(setMessage)}
-            className="w-full px-4 py-3 mb-4 text-lg border border-gray-300 rounded-lg"
+            className="w-full px-4 py-3 mb-4 text-lg bg-white text-gray-900 border border-gray-300 rounded-lg"
             rows="4"
           />
           <button
             type="submit"
+            disabled={loading}
             className="px-6 py-3 text-lg font-semibold bg-black text-white rounded-lg shadow-lg hover:bg-gray-700"
           >
             {loading ? (

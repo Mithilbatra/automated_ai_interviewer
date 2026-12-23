@@ -13,21 +13,32 @@ Overall Grade: Receive an overall grade for each interview session, providing a 
 Recent Interviews: Easily access and review your recent interview sessions directly from the home page.
 
 ## Getting Started
-To get started with the AI-Powered Mock Interview Platform, follow these steps:
+To run the AI-Powered Mock Interview Platform locally:
 
-1. Clone this repository:
+1. Clone this repository and install dependencies:
 
     git clone https://github.com/Mithilbatra/automated_ai_interviewer.git
+    cd automated_ai_interviewer
+    npm install
 
-2. Navigate to the project directory:
+2. Copy `.env.example` to `.env.local` and fill in the values:
 
-    cd ai-mock-interview
+    | Variable | What it is |
+    |---|---|
+    | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | keys from a [Clerk](https://dashboard.clerk.com) application (sign-in) |
+    | `GEMINI_API_KEY` | a Google Gemini API key ([Google AI Studio](https://aistudio.google.com/app/apikey)) |
+    | `DRIZZLE_DB_URL` | a PostgreSQL connection string (e.g. [Neon](https://neon.tech)) |
+    | `NEXT_PUBLIC_INFORMATION`, `NEXT_PUBLIC_QUESTION_NOTE` | optional helper text shown on the interview screens |
 
-3. Install dependencies by running: npm install or yarn install
+3. Create the database tables: `npm run db:push`
 
-4. Start the Server npm run dev or yarn dev
+4. Start the dev server: `npm run dev`, then open http://localhost:3000. Starting an interview requires signing in through Clerk.
 
-5. Access the Application: Open your browser and go to http://localhost:3000 to access the application.
+To run it in Docker instead: `docker compose up --build` (it reads the same `.env.local`).
+
+Run the tests with `npm test`.
+
+> **Security note:** never give the database URL or the Gemini key a `NEXT_PUBLIC_` prefix. Next.js copies every `NEXT_PUBLIC_` value into the JavaScript it sends to visitors. These two are only read on the server, in `app/actions.js`.
 
 ## 📷 Preview
 
@@ -48,6 +59,7 @@ To get started with the AI-Powered Mock Interview Platform, follow these steps:
 3. PostgreSQL: A powerful, open-source object-relational database system.
 4. Neon Serverless: A serverless deployment for PostgreSQL, offering scalability and ease of use.
 5. Drizzle ORM: An ORM that makes database interactions simpler and more intuitive.
+6. Clerk: Authentication and user sign-in.
 
 ## Usage
 To use the AI-Powered Mock Interview Platform, follow these guidelines:
@@ -57,6 +69,11 @@ To use the AI-Powered Mock Interview Platform, follow these guidelines:
 3. Start Interview: Begin your mock interview and respond to the AI-generated questions.
 4. Receive Feedback: After completing the interview, get detailed feedback and insights to improve.
 5. Review Recent Interviews: Access your most recent interviews directly from the home page for quick review and continued improvement.
+
+## Credits
+This project was originally created by **Omprakash Tiwari** and published at
+[omprakash-tiwari/automated_ai_interviewer](https://github.com/omprakash-tiwari/automated_ai_interviewer) (July 2025).
+This repository is a copy of that codebase maintained by Mithil Batra.
 
 ## Feedback
 If you have any feedback, please reach me at mithil.batra05@gmail.com
