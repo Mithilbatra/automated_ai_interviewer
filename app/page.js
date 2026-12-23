@@ -1,9 +1,8 @@
 import React from 'react'
 import { Button } from '@/components/ui/button';
-import Head from 'next/head';
 import Contect from './_components/Contect';
 import Link from 'next/link';
-import { FaGithub } from "react-icons/fa";
+import { Github } from "lucide-react";
 
 const page = () => {
   return (
@@ -13,24 +12,19 @@ const page = () => {
     // </div>
 
     <div>
-      <Head>
-        <title>AI Mock Interview</title>
-        <meta name="description" content="Ace your next interview with AI-powered mock interviews" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-
       <main className="min-h-screen">
         {/* Header Section */}
         <header className="w-full py-8 bg-gray-100 shadow-md">
           <div className="container mx-auto flex flex-col md:flex-row justify-between items-center px-6">
-            <h1 className="text-3xl font-bold text-primary">AI Mock Interview</h1>
+            <h1 className="text-3xl font-bold text-gray-900">AI Mock Interview</h1>
             <nav className="flex flex-col sm:flex-row flex-wrap items-center justify-between mt-4 md:mt-0 space-y-4 sm:space-y-0 sm:space-x-4">
               <div>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://github.com/Mithilbatra/automated_ai_interviewer">
-                  <FaGithub className="w-10 h-8" />
+                  <Github className="w-10 h-8 text-gray-900" />
+                  <span className="sr-only">GitHub</span>
                 </a>
               </div>
 
@@ -50,13 +44,13 @@ const page = () => {
           <div className="mt-6 flex flex-col md:flex-row">
             <a
               href="/dashboard"
-              className="px-6 py-3 mb-4 md:mb-0 md:mr-4 text-lg font-semibold bg-white !text-primary-600 rounded-lg shadow-lg hover:bg-gray-100"
+              className="px-6 py-3 mb-4 md:mb-0 md:mr-4 text-lg font-semibold bg-white text-gray-900 rounded-lg shadow-lg hover:bg-gray-100"
             >
               Get Started
             </a>
             <a
               href="#features"
-              className="px-6 py-3 text-lg font-semibold border border-white rounded-lg hover:bg-white hover:text-black-600"
+              className="px-6 py-3 text-lg font-semibold text-white border border-white rounded-lg hover:bg-white hover:text-gray-900"
             >
               Learn More
             </a>
@@ -73,19 +67,19 @@ const page = () => {
             <div className="flex flex-wrap justify-center mt-8">
               <div className="w-full md:w-1/3 px-4 py-8">
                 <div className="bg-blue-100 rounded-lg p-6 shadow-md">
-                  <h3 className="text-2xl font-semibold text-black-600">AI Mock Interviews</h3>
+                  <h3 className="text-2xl font-semibold text-gray-900">AI Mock Interviews</h3>
                   <p className="mt-2 text-gray-600">Experience realistic interview scenarios with our advanced AI.</p>
                 </div>
               </div>
               <div className="w-full md:w-1/3 px-4 py-8">
                 <div className="bg-blue-100 rounded-lg p-6 shadow-md">
-                  <h3 className="text-2xl font-semibold text-black-600">Instant Feedback</h3>
+                  <h3 className="text-2xl font-semibold text-gray-900">Instant Feedback</h3>
                   <p className="mt-2 text-gray-600">Get instant, personalized feedback to improve your performance.</p>
                 </div>
               </div>
               <div className="w-full md:w-1/3 px-4 py-8">
                 <div className="bg-blue-100 rounded-lg p-6 shadow-md">
-                  <h3 className="text-2xl font-semibold text-black-600">Comprehensive Reports</h3>
+                  <h3 className="text-2xl font-semibold text-gray-900">Comprehensive Reports</h3>
                   <p className="mt-2 text-gray-600">Receive detailed reports highlighting your strengths and weaknesses.</p>
                 </div>
               </div>
